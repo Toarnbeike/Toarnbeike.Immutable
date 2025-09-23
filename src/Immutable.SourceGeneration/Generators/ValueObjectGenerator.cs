@@ -1,7 +1,7 @@
 ﻿using Toarnbeike.Immutable.SourceGeneration.Extensions;
 using Toarnbeike.Immutable.SourceGeneration.TypeInformation;
 
-namespace Toarnbeike.Immutable.SourceGeneration.Entities;
+namespace Toarnbeike.Immutable.SourceGeneration.Generators;
 
 internal static class ValueObjectGenerator
 {

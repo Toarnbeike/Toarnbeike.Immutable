@@ -35,6 +35,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "playground", "playground", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsolePlayground", "..\Immutable.PlaygroundApp\ConsolePlayground\ConsolePlayground.csproj", "{E46D5609-5F20-42E4-AD9A-86E2CE4D1DE5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Anubis.Tests", "..\Immutable.PlaygroundApp\Anubis.Tests\Anubis.Tests.csproj", "{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Anubis", "..\Immutable.PlaygroundApp\Anubis\Anubis.csproj", "{A8BA5709-3AC8-4C2D-97E5-6D2DED555420}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -65,6 +69,14 @@ Global
 		{E46D5609-5F20-42E4-AD9A-86E2CE4D1DE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E46D5609-5F20-42E4-AD9A-86E2CE4D1DE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E46D5609-5F20-42E4-AD9A-86E2CE4D1DE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8BA5709-3AC8-4C2D-97E5-6D2DED555420}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8BA5709-3AC8-4C2D-97E5-6D2DED555420}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8BA5709-3AC8-4C2D-97E5-6D2DED555420}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8BA5709-3AC8-4C2D-97E5-6D2DED555420}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -76,6 +88,8 @@ Global
 		{971F14A8-B516-47E5-9AE2-C2D2E00F3B33} = {6CA56E57-9942-474C-849E-15CED7D017E4}
 		{8B9298D3-A557-4D15-B94E-4699A5836677} = {FCC64D30-CD67-40D9-B7FD-0520333A50AB}
 		{E46D5609-5F20-42E4-AD9A-86E2CE4D1DE5} = {403E0E71-50BA-4410-ABBB-9F7DF772F300}
+		{E2BA93DC-C3FF-43A3-B24D-C98C09F75E6B} = {403E0E71-50BA-4410-ABBB-9F7DF772F300}
+		{A8BA5709-3AC8-4C2D-97E5-6D2DED555420} = {403E0E71-50BA-4410-ABBB-9F7DF772F300}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DF0DB776-BD00-4D9B-ABA0-EFEFFCF81608}

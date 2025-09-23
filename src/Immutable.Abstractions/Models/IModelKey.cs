@@ -1,9 +1,9 @@
-﻿namespace Toarnbeike.Immutable.Abstractions.Entities;
+﻿namespace Toarnbeike.Immutable.Abstractions.Models;
 
 /// <summary>
 /// Strongly typed entity key interface.
 /// </summary>
-public interface IEntityKey 
+public interface IModelKey 
 {
     /// <summary>
     /// Internal value of the entity key.

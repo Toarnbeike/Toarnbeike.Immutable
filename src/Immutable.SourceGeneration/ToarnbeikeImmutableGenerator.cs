@@ -1,11 +1,13 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Collections.Immutable;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
-using Toarnbeike.Immutable.Abstractions.Entities;
-using Toarnbeike.Immutable.SourceGeneration.Entities;
-using Toarnbeike.Immutable.SourceGeneration.Repositories;
+using Toarnbeike.Immutable.Abstractions.Models;
+using Toarnbeike.Immutable.Abstractions.Persistence;
+using Toarnbeike.Immutable.SourceGeneration.Generators;
 using Toarnbeike.Immutable.SourceGeneration.TypeInformation;
 
 namespace Toarnbeike.Immutable.SourceGeneration;
@@ -22,52 +24,62 @@ public class ToarnbeikeImmutableGenerator : IIncrementalGenerator
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
         //if (!Debugger.IsAttached) Debugger.Launch();
-        var aggregates = GetAggregates(context.SyntaxProvider);
-        var valueObjects = GetValueObjects(context.SyntaxProvider);
-        var entityKeys = GetEntityKeys(context.SyntaxProvider);
-        var aggregateCollectionWithAssembly =
-            aggregates.Collect().Combine(context.CompilationProvider)
-                .Select((tuple, _) => (tuple.Left, tuple.Right.AssemblyName));
+        var writeModels = GetWriteModels(context.SyntaxProvider);
         
-        // AggregateGenerator
-        context.RegisterSourceOutput(aggregates, static (spc, aggregate) =>
-            spc.AddSource(AggregateGenerator.FileName(aggregate!), 
-                SourceText.From(AggregateGenerator.Execute(aggregate!), Encoding.UTF8)));
+        var valueObjects = GetValueObjects(context.SyntaxProvider);
+        var dataContextsWithWriteModels = GetDataContexts(context.SyntaxProvider, writeModels);
+
+        // WriteModelGenerator
+        context.RegisterSourceOutput(writeModels, static (spc, writeModel) =>
+            spc.AddSource(WriteModelGenerator.FileName(writeModel!),
+                SourceText.From(WriteModelGenerator.Execute(writeModel!), Encoding.UTF8)));
+        
+        // DataContextGenerator
+        context.RegisterSourceOutput(dataContextsWithWriteModels, static (spc, dataContext) =>
+            spc.AddSource(DataContextGenerator.FileName(dataContext!),
+                SourceText.From(DataContextGenerator.Execute(dataContext!), Encoding.UTF8)));
         
         // ValueObjectGenerator
         context.RegisterSourceOutput(valueObjects, static (spc, valueObject) =>
             spc.AddSource(ValueObjectGenerator.FileName(valueObject!),
                 SourceText.From(ValueObjectGenerator.Execute(valueObject!), Encoding.UTF8)));
-        
-        // EntityKeyGenerator
-        context.RegisterSourceOutput(entityKeys, static (spc, key) =>
-            spc.AddSource(EntityKeyGenerator.FileName(key!),
-                SourceText.From(EntityKeyGenerator.Execute(key!), Encoding.UTF8)));
-        
-        // RepositoryGenerator
-        context.RegisterSourceOutput(aggregates, static (spc, aggregate) =>
-            spc.AddSource(RepositoryGenerator.FileName(aggregate!), 
-                SourceText.From(RepositoryGenerator.Execute(aggregate!), Encoding.UTF8)));
-       
-        // DataContextGenerator
-        context.RegisterSourceOutput(aggregateCollectionWithAssembly, static (spc, tuple) =>
-        {
-            if (tuple.Left.IsEmpty)
-            {
-                return; // do not generate empty DataContext
-            }
-            spc.AddSource($"{tuple.AssemblyName}.{DataContextGenerator.FileName}",
-                SourceText.From(DataContextGenerator.Execute(tuple.Left), Encoding.UTF8));
-        });
     }
 
-    private static IncrementalValuesProvider<AggregateInfo?> GetAggregates(SyntaxValueProvider syntax) =>
+    private static IncrementalValuesProvider<WriteModelInfo?> GetWriteModels(SyntaxValueProvider syntax) =>
         syntax
             .ForAttributeWithMetadataName(
-                typeof(AggregateAttribute).FullName!,
+                typeof(WriteModelAttribute).FullName!,
                 predicate: static (node, _) => true,
-                transform: (ctx, _) => AggregateInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
-            .Where(static aggregate => aggregate is not null);
+                transform: (ctx, _) => WriteModelInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
+            .Where(static model => model is not null);
+    
+    private static IncrementalValuesProvider<DataContextInterfaceInfo?> GetDataContexts(
+        SyntaxValueProvider syntax, IncrementalValuesProvider<WriteModelInfo?> writeModels) =>
+        syntax
+            .ForAttributeWithMetadataName(
+                typeof(DataContextAttribute).FullName!,
+                predicate: static (node, _) => true,
+                transform: (ctx, _) => DataContextInterfaceInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
+            .Where(static dataContext => dataContext is not null)
+            .Combine(writeModels.Collect())
+            .Select(DataContextInterfaceInfo? (tuple, _) =>
+            {
+                var (dataContext, modelArray) = tuple;
+                ImmutableArray<WriteModelInfo> modelsInNamespace = 
+                    [
+                        ..modelArray
+                            .Where(model => model?.Namespace.StartsWith(dataContext.Namespace) ?? false)
+                            .Select(model => model!)
+                    ];
+
+                if (modelsInNamespace.Any())
+                {
+                    return dataContext with {WriteModels = modelsInNamespace};
+                }
+                
+                return null;
+            })
+            .Where(static dataContext => dataContext is not null);
     
     private static IncrementalValuesProvider<ValueObjectInfo?> GetValueObjects(SyntaxValueProvider syntax) =>
         syntax
@@ -80,7 +92,7 @@ public class ToarnbeikeImmutableGenerator : IIncrementalGenerator
     private static IncrementalValuesProvider<EntityKeyInfo?> GetEntityKeys(SyntaxValueProvider syntax) =>
         syntax
             .ForAttributeWithMetadataName(
-                typeof(EntityKeyAttribute).FullName!,
+                typeof(ModelKeyAttribute).FullName!,
                 predicate: static (node, _) => node is RecordDeclarationSyntax,
                 transform: static (ctx, _) => EntityKeyInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
             .Where(static m => m is not null);

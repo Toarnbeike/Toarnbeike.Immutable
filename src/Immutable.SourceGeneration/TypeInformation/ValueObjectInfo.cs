@@ -1,5 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
-using Toarnbeike.Immutable.Abstractions.Entities;
+using Toarnbeike.Immutable.Abstractions.Models;
 using Toarnbeike.Immutable.SourceGeneration.Extensions;
 
 namespace Toarnbeike.Immutable.SourceGeneration.TypeInformation;
@@ -27,7 +27,7 @@ internal record ValueObjectInfo : TypeInfo
     /// <summary>
     /// Tries to create a new AggregateInfo from an INamedTypeSymbol.
     /// Will work only if a couple of checks are passed:
-    /// - Implements IEntity{TKey}
+    /// - Implements IWriteModel{TKey}
     /// - Has proper namespace
     /// </summary>
     /// <returns>A new instance of the AggregateInfo if the typeSymbol is valid, otherwise null.</returns>
