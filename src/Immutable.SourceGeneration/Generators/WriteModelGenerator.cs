@@ -10,7 +10,7 @@ internal static class WriteModelGenerator
         var newConstructorParams = modelInfo.Properties.ToParameterList();
         var constructorAssignments = modelInfo.Properties.ToAssignments();
         var existingConstructorParams = modelInfo.Properties.ToParameterList(
-            prefix: $"{modelInfo.EntityKeyInfo.Name} id", includeDefault: false);
+            prepend: $"{modelInfo.EntityKeyInfo.Name} id", includeDefault: false);
         
         var modelBody = modelInfo.IsAbstract
             ? CreateAbstractModelBody(modelInfo, existingConstructorParams, newConstructorParams, constructorAssignments)
@@ -76,7 +76,7 @@ internal static class WriteModelGenerator
             .Select(p => p.ToParameterName()));
 
         var createExistingParameters = modelInfo.Properties.ToParameterList(
-            prefix: $"{modelInfo.EntityKeyInfo.Name} id", includeDefault: true);
+            prepend: $"{modelInfo.EntityKeyInfo.Name} id", includeDefault: true);
         var createExistingConstructorParameters = "id" + (string.IsNullOrEmpty(createNewConstructorParameters) ? "" : ", " + createNewConstructorParameters);
         
         var notNullAssignment = modelInfo.Properties.ToNotNullAssignments("entity");

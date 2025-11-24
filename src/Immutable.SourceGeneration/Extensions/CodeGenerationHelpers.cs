@@ -45,13 +45,13 @@ internal static class CodeGenerationHelpers
     /// Optionally also include properties with default values.
     /// When included, they become nullable with default value null.
     /// </summary>
-    public static string ToParameterList(this IReadOnlyList<PropertyInfo> properties, string? prefix = null, bool includeDefault = false)
+    public static string ToParameterList(this IReadOnlyList<PropertyInfo> properties, string? prepend = null, bool includeDefault = false)
     {
         var segments = new List<string>();
 
-        if (!string.IsNullOrEmpty(prefix))
+        if (!string.IsNullOrEmpty(prepend))
         {
-            segments.Add(prefix!);
+            segments.Add(prepend!);
         }
         
         segments.AddRange(properties
@@ -94,5 +94,12 @@ internal static class CodeGenerationHelpers
         return string.Join("\n        ",
             properties.Where(p => !p.IsReadOnly && !p.HasDefaultValue)
                 .Select(p => $"{p.Name} = {p.ToParameterName()};"));
+    }
+
+    public static string ToSnapshotFields(this IEnumerable<PropertyInfo> properties)
+    {
+        return string.Join("\n        ",
+            properties.Where(p => !p.IsReadOnly)
+                .Select(p => $$"""public required {{p.TypeName}} {{p.Name}} { get; init; }"""));
     }
 }

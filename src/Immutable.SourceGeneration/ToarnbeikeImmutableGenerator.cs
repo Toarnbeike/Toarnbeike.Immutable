@@ -53,16 +53,16 @@ public class ToarnbeikeImmutableGenerator : IIncrementalGenerator
                 transform: (ctx, _) => WriteModelInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
             .Where(static model => model is not null);
     
-    private static IncrementalValuesProvider<DataContextInterfaceInfo?> GetDataContexts(
+    private static IncrementalValuesProvider<DataContextInfo?> GetDataContexts(
         SyntaxValueProvider syntax, IncrementalValuesProvider<WriteModelInfo?> writeModels) =>
         syntax
             .ForAttributeWithMetadataName(
                 typeof(DataContextAttribute).FullName!,
                 predicate: static (node, _) => true,
-                transform: (ctx, _) => DataContextInterfaceInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
+                transform: (ctx, _) => DataContextInfo.Create((INamedTypeSymbol)ctx.TargetSymbol))
             .Where(static dataContext => dataContext is not null)
             .Combine(writeModels.Collect())
-            .Select(DataContextInterfaceInfo? (tuple, _) =>
+            .Select(DataContextInfo? (tuple, _) =>
             {
                 var (dataContext, modelArray) = tuple;
                 ImmutableArray<WriteModelInfo> modelsInNamespace = 
