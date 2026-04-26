@@ -12,7 +12,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<None Include="../../README.md" Pack="true" PackagePath="" Visible="false"/>
+		<None Include="../../README.md" Pack="true" PackagePath="" Visible="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Toarnbeike.Results" />
 	</ItemGroup>
 
 	<ItemGroup>
