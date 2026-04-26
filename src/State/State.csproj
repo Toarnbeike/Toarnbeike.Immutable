@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Toarnbeike.State</RootNamespace>
+		<AssemblyName>Toarnbeike.State</AssemblyName>
+
+		<PackageId>Toarnbeike.State</PackageId>
+		<!-- Version is managed centrally in Directory.build.props to keep versions in sync.-->
+		<Description>Immutable state and mutation engine for building applications with explicit, predictable state transitions</Description>
+		<PackageTags>immutable state mutation engine transitions unitofwork</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="../../README.md" Pack="true" PackagePath="" Visible="false"/>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\State.Abstractions\State.Abstractions.csproj" />
+	</ItemGroup>
+</Project>

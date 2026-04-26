@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+		<RootNamespace>Toarnbeike.State</RootNamespace>
+		<AssemblyName>Toarnbeike.State.Abstractions</AssemblyName>
+
+		<PackageId>Toarnbeike.State.Abstractions</PackageId>
+		<!-- Version is managed centrally in Directory.build.props to keep versions in sync.-->
+		<Description>Abstractions for Toarnbeike.State; also available for netstandard2.0</Description>
+		<PackageTags>state domain mutations transactions unitofwork netstandard2.0</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="" Visible="false"/>
+	</ItemGroup>
+</Project>

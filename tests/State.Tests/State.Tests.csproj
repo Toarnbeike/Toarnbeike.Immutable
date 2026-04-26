@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<RootNamespace>Toarnbeike.State.Tests</RootNamespace>
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Shouldly" />
+		<PackageReference Include="TUnit" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\State\State.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Shouldly" />
+	</ItemGroup>
+</Project>

@@ -6,9 +6,6 @@ on:
   pull_request:
     branches: [ main ]
 
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +17,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Restore dependencies
         run: dotnet restore
@@ -28,5 +25,17 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
-      - name: Run Tests
-        run: dotnet test --no-restore --verbosity normal
+      - name: Run TUnit Tests
+        run: |
+          # Run the TUnit test executable and capture output
+          dotnet run --project tests/State.Tests/State.Tests.csproj --configuration Release | tee tunit_output.log
+
+          # Fail the job if any tests failed
+          grep -q "failed: 0" tunit_output.log || exit 1
+
+      - name: Upload Test Output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tunit-output
+          path: tunit_output.log

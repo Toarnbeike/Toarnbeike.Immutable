@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/docs/" />
+  <Folder Name="/Solution Items/">
+    <File Path="CHANGELOG.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/State.Abstractions/State.Abstractions.csproj" Id="e343f6c8-ad43-47bd-ab3a-4a6f8417d5f2" />
+    <Project Path="src/State/State.csproj" Id="a596d8d4-c06a-4ffa-bee3-8517635da668" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/State.Tests/State.Tests.csproj" Id="f2fc49d2-877d-4dc8-a20e-c2a6a09e6583" />
+  </Folder>
+  <Folder Name="/workflows/">
+    <File Path=".github/workflows/build.yaml" />
+    <File Path=".github/workflows/publish.yaml" />
+    <File Path=".github/workflows/versionCheck.yaml" />
+  </Folder>
+</Solution>

@@ -1,0 +1,12 @@
+<Project>
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+	<ItemGroup Label="Toarnbeike">
+		<PackageVersion Include="Toarnbeike.Results.Ensure" Version="2.0.0" />
+	</ItemGroup>
+	<ItemGroup Label="Testsuite">
+		<PackageVersion Include="Shouldly" Version="4.3.0" />
+		<PackageVersion Include="TUnit" Version="1.5.70" />
+	</ItemGroup>
+</Project>
